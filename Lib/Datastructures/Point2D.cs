@@ -1,6 +1,6 @@
 namespace Lib.Datastructures;
 
-public sealed class Point2D<T>(decimal x, decimal y, T value) where T : notnull
+public sealed class Point2D<T>(decimal x, decimal y, T value) : IEquatable<Point2D<T>> where T : notnull
 {
     public Vector2d Position { get; set; } = new(x, y);
     public decimal X => Position.X;
@@ -20,10 +20,6 @@ public sealed class Point2D<T>(decimal x, decimal y, T value) where T : notnull
     public static bool operator !=(Point2D<T> point1, Point2D<T> point2)
         => !(point1 == point2);
 
-    public override bool Equals(object? obj)
-    {
-        return base.Equals(obj) && obj is Point2D<T> point && point.Value.Equals(Value);
-    }
     public override int GetHashCode()
     {
         return HashCode.Combine(base.GetHashCode(), Value);
@@ -33,5 +29,15 @@ public sealed class Point2D<T>(decimal x, decimal y, T value) where T : notnull
     {
         return $"({X}, {Y}, value = {Value})";
     }
+
+    public bool Equals(Point2D<T>? other)
+    {
+        if (other is null) return false;
+        if (ReferenceEquals(this, other)) return true;
+        return X == other.X && Y == other.Y && EqualityComparer<T>.Default.Equals(Value, other.Value);
+    }
+
+    public override bool Equals(object? obj) => Equals(obj as Point2D<T>);
+    
     #endregion
 }

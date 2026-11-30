@@ -58,7 +58,7 @@ public class Map<T> where T : notnull
 
     public Map<T> RotateRight()
     {
-        var rotatedMap = new Map<T>(_defaultValue, Height, Width);
+        var rotatedMap = new Map<T>(_defaultValue, Width, Height);
 
         for (var y = 0; y < Height; y++)
         {
@@ -73,7 +73,7 @@ public class Map<T> where T : notnull
 
     public Map<T> RotateLeft()
     {
-        var rotatedMap = new Map<T>(_defaultValue, Height, Width);
+        var rotatedMap = new Map<T>(_defaultValue, Width, Height);
 
         for (var y = 0; y < Height; y++)
         {
@@ -118,7 +118,7 @@ public class Map<T> where T : notnull
 
     public Map<T> Transpose()
     {
-        var transposedMap = new Map<T>(_defaultValue, Height, Width);
+        var transposedMap = new Map<T>(_defaultValue, Width, Height);
 
         for (var y = 0; y < Height; y++)
         {

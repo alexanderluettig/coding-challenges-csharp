@@ -6,42 +6,42 @@ public class Solution32
     public static void TestCase1()
     {
         var input = "(()";
-        LongestValidParentheses(input).Should().Be(2);
+        Assert.Equal(2, LongestValidParentheses(input));
     }
 
     [Test]
     public static void TestCase2()
     {
         var input = ")()())";
-        LongestValidParentheses(input).Should().Be(4);
+        Assert.Equal(4, LongestValidParentheses(input));
     }
 
     [Test]
     public static void TestCase3()
     {
         var input = "";
-        LongestValidParentheses(input).Should().Be(0);
+        Assert.Equal(0, LongestValidParentheses(input));
     }
 
     [Test]
     public static void TestCase4()
     {
         var input = "()(()";
-        LongestValidParentheses(input).Should().Be(2);
+        Assert.Equal(2, LongestValidParentheses(input));
     }
 
     [Test]
     public static void TestCase5()
     {
         var input = "()(())";
-        LongestValidParentheses(input).Should().Be(6);
+        Assert.Equal(6, LongestValidParentheses(input));
     }
 
     [Test]
     public static void TestCase6()
     {
         var input = "(()(((()";
-        LongestValidParentheses(input).Should().Be(2);
+        Assert.Equal(2, LongestValidParentheses(input));
     }
 
     public static int LongestValidParentheses(string s)

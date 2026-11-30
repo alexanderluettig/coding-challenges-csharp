@@ -5,10 +5,10 @@ public class MapTests
     [Fact]
     public void It_should_create_a_map_with_the_correct_dimensions_and_default_value()
     {
-        var map = new Map<int>(10, 20, 0);
+        var map = new Map<int>(0, 20, 10);
 
-        Assert.Equal(10, map.Height);
-        Assert.Equal(20, map.Width);
+        Assert.Equal(20, map.Height);
+        Assert.Equal(10, map.Width);
 
         for (var y = 0; y < map.Height; y++)
         {
@@ -339,6 +339,10 @@ public class MapTests
         };
 
         var map = new Map<int>(0, points);
+
+        Assert.Equal(2, map.Width);
+        Assert.Equal(3, map.Height);
+
         var transposedMap = map.Transpose();
 
         Assert.Equal(2, transposedMap.Height);

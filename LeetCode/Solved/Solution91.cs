@@ -8,21 +8,21 @@ public class Solution91
     public static void TestCase1()
     {
         var input = "12";
-        NumDecodings(input).Should().Be(2);
+        Assert.Equal(2, NumDecodings(input));
     }
 
     [Test]
     public static void TestCase2()
     {
         var input = "226";
-        NumDecodings(input).Should().Be(3);
+        Assert.Equal(3, NumDecodings(input));
     }
 
     [Test]
     public static void TestCase3()
     {
         var input = "06";
-        NumDecodings(input).Should().Be(0);
+        Assert.Equal(0, NumDecodings(input));
     }
 
     public static int NumDecodings(string s)

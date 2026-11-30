@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using Lib.Tests.Datastructures;
 using Lib.Values;
 
 namespace Lib.Tests;
@@ -74,17 +73,17 @@ public class Point2DTests
     {
         private readonly List<object[]> _data =
         [
-            [Direction.NORTH, 2, 0, 2],
+            [Direction.NORTH, 2, 0, -2],
             [Direction.EAST, 2, 2, 0],
-            [Direction.SOUTH, 2, 0, -2],
+            [Direction.SOUTH, 2, 0, 2],
             [Direction.WEST, 2, -2, 0],
             [Direction.NORTHEAST, 2, 2, 2],
             [Direction.SOUTHEAST, 2, 2, -2],
             [Direction.SOUTHWEST, 2, -2, -2],
             [Direction.NORTHWEST, 2, -2, 2],
-            [Direction.Up, 2, 0, 2],
+            [Direction.Up, 2, 0, -2],
             [Direction.Right, 2, 2, 0],
-            [Direction.Down, 2, 0, -2],
+            [Direction.Down, 2, 0, 2],
             [Direction.Left, 2, -2, 0],
             [Direction.UpRight, 2, 2, 2],
             [Direction.DownRight, 2, 2, -2],

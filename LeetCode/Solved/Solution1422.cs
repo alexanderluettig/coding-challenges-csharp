@@ -7,21 +7,21 @@ public class Solution1422
     public static void TestCase1()
     {
         var input = "011101";
-        MaxScore(input).Should().Be(5);
+        Assert.Equal(5, MaxScore(input));
     }
 
     [Test]
     public static void TestCase2()
     {
         var input = "00111";
-        MaxScore(input).Should().Be(5);
+        Assert.Equal(5, MaxScore(input));
     }
 
     [Test]
     public static void TestCase3()
     {
         var input = "1111";
-        MaxScore(input).Should().Be(3);
+        Assert.Equal(3, MaxScore(input));
     }
 
     public static int MaxScore(string s)

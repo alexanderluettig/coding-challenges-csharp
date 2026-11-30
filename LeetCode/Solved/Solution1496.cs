@@ -6,14 +6,14 @@ public class Solution1496
     public static void TestCase1()
     {
         var input = "NES";
-        IsPathCrossing(input).Should().BeFalse();
+        Assert.False(IsPathCrossing(input));
     }
 
     [Test]
     public static void TestCase2()
     {
         var input = "NESWW";
-        IsPathCrossing(input).Should().BeTrue();
+        Assert.True(IsPathCrossing(input));
     }
 
     public static bool IsPathCrossing(string path)

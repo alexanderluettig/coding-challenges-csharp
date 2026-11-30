@@ -6,21 +6,21 @@ public class Solution1758
     public static void TestCase1()
     {
         var input = "0100";
-        MinOperations(input).Should().Be(1);
+        Assert.Equal(1, MinOperations(input));
     }
 
     [Test]
     public static void TestCase2()
     {
         var input = "10";
-        MinOperations(input).Should().Be(0);
+        Assert.Equal(0, MinOperations(input));
     }
 
     [Test]
     public static void TestCase3()
     {
         var input = "1111";
-        MinOperations(input).Should().Be(2);
+        Assert.Equal(2, MinOperations(input));
     }
 
     public static int MinOperations(string s)
