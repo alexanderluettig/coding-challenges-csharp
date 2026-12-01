@@ -7,13 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="input.txt" />
-    <EmbeddedResource Include="input.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="test.txt" />
-    <EmbeddedResource Include="test.txt" />
+  <ItemGroup> 
+    <EmbeddedResource Include="**\*.txt" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lib\Lib.csproj" />
