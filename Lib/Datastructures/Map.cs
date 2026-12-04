@@ -9,12 +9,11 @@ public class Map<T> where T : notnull
     private T[,] Data { get; init; }
     private readonly T _defaultValue;
 
-    public Map(T defaultValue, int height, int width)
+    public Map(T defaultValue, int width, int height)
     {
         Width = width;
         Height = height;
         _defaultValue = defaultValue;
-
 
         Data = new T[height, width];
         for (var y = 0; y < height; y++)
@@ -58,28 +57,55 @@ public class Map<T> where T : notnull
 
     public Map<T> RotateRight()
     {
-        var rotatedMap = new Map<T>(_defaultValue, Width, Height);
+        var rotatedMap = new Map<T>(_defaultValue, Height, Width);
 
         for (var y = 0; y < Height; y++)
         {
             for (var x = 0; x < Width; x++)
             {
-                rotatedMap[y, x] = Data[Width - x - 1, y];
+                rotatedMap[Height - y - 1, x] = Data[y, x];
             }
         }
 
         return rotatedMap;
     }
 
+    public IEnumerable<Point2D<T>> Each()
+    {
+        for (var y = 0; y < Height; y++)
+        {
+            for (var x = 0; x < Width; x++)
+            {
+                yield return new Point2D<T>(x, y, this[x, y]);
+            }
+        }
+    }
+
+    public IEnumerable<Point2D<T>> Row(int row)
+    {
+        for (var x = 0; x < Width; x++)
+        {
+            yield return new Point2D<T>(x, row, this[x, row]);
+        }
+    }
+
+    public IEnumerable<Point2D<T>> Column(int column)
+    {
+        for (var y = 0; y < Height; y++)
+        {
+            yield return new Point2D<T>(column, y, this[column, y]);
+        }
+    }
+
     public Map<T> RotateLeft()
     {
-        var rotatedMap = new Map<T>(_defaultValue, Width, Height);
+        var rotatedMap = new Map<T>(_defaultValue, Height, Width);
 
         for (var y = 0; y < Height; y++)
         {
             for (var x = 0; x < Width; x++)
             {
-                rotatedMap[y, x] = Data[x, Height - y - 1];
+                rotatedMap[y, Width - x - 1] = Data[y, x];
             }
         }
 
@@ -88,13 +114,13 @@ public class Map<T> where T : notnull
 
     public Map<T> FlipHorizontal()
     {
-        var flippedMap = new Map<T>(_defaultValue, Height, Width);
+        var flippedMap = new Map<T>(_defaultValue, Width, Height);
 
         for (var y = 0; y < Height; y++)
         {
             for (var x = 0; x < Width; x++)
             {
-                flippedMap[y, x] = Data[y, Width - x - 1];
+                flippedMap[x, y] = Data[y, Width - x - 1];
             }
         }
 
@@ -103,13 +129,13 @@ public class Map<T> where T : notnull
 
     public Map<T> FlipVertical()
     {
-        var flippedMap = new Map<T>(_defaultValue, Height, Width);
+        var flippedMap = new Map<T>(_defaultValue, Width, Height);
 
         for (var y = 0; y < Height; y++)
         {
             for (var x = 0; x < Width; x++)
             {
-                flippedMap[y, x] = Data[Height - y - 1, x];
+                flippedMap[x, y] = Data[Height - y - 1, x];
             }
         }
 
@@ -118,13 +144,13 @@ public class Map<T> where T : notnull
 
     public Map<T> Transpose()
     {
-        var transposedMap = new Map<T>(_defaultValue, Width, Height);
+        var transposedMap = new Map<T>(_defaultValue, Height, Width);
 
         for (var y = 0; y < Height; y++)
         {
             for (var x = 0; x < Width; x++)
             {
-                transposedMap[x, y] = Data[y, x];
+                transposedMap[y, x] = Data[y, x];
             }
         }
 
@@ -159,13 +185,13 @@ public class Map<T> where T : notnull
 
     public Map<T> Copy()
     {
-        var copy = new Map<T>(_defaultValue, Height, Width);
+        var copy = new Map<T>(_defaultValue, Width, Height);
 
         for (var y = 0; y < Height; y++)
         {
             for (var x = 0; x < Width; x++)
             {
-                copy[y, x] = Data[y, x];
+                copy[x, y] = Data[y, x];
             }
         }
 
@@ -173,7 +199,7 @@ public class Map<T> where T : notnull
     }
 
     #region Operator Overloads
-    public T this[int y, int x]
+    public T this[int x, int y]
     {
         get => Data[y, x];
         set => Data[y, x] = value;
@@ -202,7 +228,7 @@ public class Map<T> where T : notnull
         {
             for (var x = 0; x < left.Width; x++)
             {
-                if (!left[y, x].Equals(right[y, x]))
+                if (!left[x, y].Equals(right[x, y]))
                 {
                     return false;
                 }

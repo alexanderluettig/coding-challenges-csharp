@@ -7,14 +7,14 @@ public class MapTests
     {
         var map = new Map<int>(0, 20, 10);
 
-        Assert.Equal(20, map.Height);
-        Assert.Equal(10, map.Width);
+        Assert.Equal(20, map.Width);
+        Assert.Equal(10, map.Height);
 
         for (var y = 0; y < map.Height; y++)
         {
             for (var x = 0; x < map.Width; x++)
             {
-                Assert.Equal(0, map[y, x]);
+                Assert.Equal(0, map[x, y]);
             }
         }
     }
@@ -34,8 +34,8 @@ public class MapTests
         Assert.Equal(2, map.Height);
 
         Assert.Equal(1, map[0, 0]);
-        Assert.Equal(2, map[0, 1]);
-        Assert.Equal(3, map[1, 0]);
+        Assert.Equal(2, map[1, 0]);
+        Assert.Equal(3, map[0, 1]);
         Assert.Equal(4, map[1, 1]);
     }
 
@@ -56,8 +56,8 @@ public class MapTests
         Assert.Equal(2, rotatedMap.Height);
 
         Assert.Equal(3, rotatedMap[0, 0]);
-        Assert.Equal(1, rotatedMap[0, 1]);
-        Assert.Equal(4, rotatedMap[1, 0]);
+        Assert.Equal(1, rotatedMap[1, 0]);
+        Assert.Equal(4, rotatedMap[0, 1]);
         Assert.Equal(2, rotatedMap[1, 1]);
     }
 
@@ -79,13 +79,13 @@ public class MapTests
         Assert.Equal(3, rotatedMap.Height);
 
         Assert.Equal(7, rotatedMap[0, 0]);
-        Assert.Equal(4, rotatedMap[0, 1]);
-        Assert.Equal(1, rotatedMap[0, 2]);
-        Assert.Equal(8, rotatedMap[1, 0]);
+        Assert.Equal(4, rotatedMap[1, 0]);
+        Assert.Equal(1, rotatedMap[2, 0]);
+        Assert.Equal(8, rotatedMap[0, 1]);
         Assert.Equal(5, rotatedMap[1, 1]);
-        Assert.Equal(2, rotatedMap[1, 2]);
-        Assert.Equal(9, rotatedMap[2, 0]);
-        Assert.Equal(6, rotatedMap[2, 1]);
+        Assert.Equal(2, rotatedMap[2, 1]);
+        Assert.Equal(9, rotatedMap[0, 2]);
+        Assert.Equal(6, rotatedMap[1, 2]);
         Assert.Equal(3, rotatedMap[2, 2]);
     }
 
@@ -123,8 +123,8 @@ public class MapTests
         Assert.Equal(2, rotatedMap.Height);
 
         Assert.Equal(2, rotatedMap[0, 0]);
-        Assert.Equal(4, rotatedMap[0, 1]);
-        Assert.Equal(1, rotatedMap[1, 0]);
+        Assert.Equal(4, rotatedMap[1, 0]);
+        Assert.Equal(1, rotatedMap[0, 1]);
         Assert.Equal(3, rotatedMap[1, 1]);
     }
 
@@ -146,13 +146,13 @@ public class MapTests
         Assert.Equal(3, rotatedMap.Height);
 
         Assert.Equal(3, rotatedMap[0, 0]);
-        Assert.Equal(6, rotatedMap[0, 1]);
-        Assert.Equal(9, rotatedMap[0, 2]);
-        Assert.Equal(2, rotatedMap[1, 0]);
+        Assert.Equal(6, rotatedMap[1, 0]);
+        Assert.Equal(9, rotatedMap[2, 0]);
+        Assert.Equal(2, rotatedMap[0, 1]);
         Assert.Equal(5, rotatedMap[1, 1]);
-        Assert.Equal(8, rotatedMap[1, 2]);
-        Assert.Equal(1, rotatedMap[2, 0]);
-        Assert.Equal(4, rotatedMap[2, 1]);
+        Assert.Equal(8, rotatedMap[2, 1]);
+        Assert.Equal(1, rotatedMap[0, 2]);
+        Assert.Equal(4, rotatedMap[1, 2]);
         Assert.Equal(7, rotatedMap[2, 2]);
     }
 
@@ -190,8 +190,8 @@ public class MapTests
         Assert.Equal(2, flippedMap.Height);
 
         Assert.Equal(2, flippedMap[0, 0]);
-        Assert.Equal(1, flippedMap[0, 1]);
-        Assert.Equal(4, flippedMap[1, 0]);
+        Assert.Equal(1, flippedMap[1, 0]);
+        Assert.Equal(4, flippedMap[0, 1]);
         Assert.Equal(3, flippedMap[1, 1]);
     }
 
@@ -213,13 +213,13 @@ public class MapTests
         Assert.Equal(3, flippedMap.Height);
 
         Assert.Equal(3, flippedMap[0, 0]);
-        Assert.Equal(2, flippedMap[0, 1]);
-        Assert.Equal(1, flippedMap[0, 2]);
-        Assert.Equal(6, flippedMap[1, 0]);
+        Assert.Equal(2, flippedMap[1, 0]);
+        Assert.Equal(1, flippedMap[2, 0]);
+        Assert.Equal(6, flippedMap[0, 1]);
         Assert.Equal(5, flippedMap[1, 1]);
-        Assert.Equal(4, flippedMap[1, 2]);
-        Assert.Equal(9, flippedMap[2, 0]);
-        Assert.Equal(8, flippedMap[2, 1]);
+        Assert.Equal(4, flippedMap[2, 1]);
+        Assert.Equal(9, flippedMap[0, 2]);
+        Assert.Equal(8, flippedMap[1, 2]);
         Assert.Equal(7, flippedMap[2, 2]);
     }
 
@@ -257,8 +257,8 @@ public class MapTests
         Assert.Equal(2, flippedMap.Height);
 
         Assert.Equal(3, flippedMap[0, 0]);
-        Assert.Equal(4, flippedMap[0, 1]);
-        Assert.Equal(1, flippedMap[1, 0]);
+        Assert.Equal(4, flippedMap[1, 0]);
+        Assert.Equal(1, flippedMap[0, 1]);
         Assert.Equal(2, flippedMap[1, 1]);
     }
 
@@ -280,13 +280,13 @@ public class MapTests
         Assert.Equal(3, flippedMap.Height);
 
         Assert.Equal(7, flippedMap[0, 0]);
-        Assert.Equal(8, flippedMap[0, 1]);
-        Assert.Equal(9, flippedMap[0, 2]);
-        Assert.Equal(4, flippedMap[1, 0]);
+        Assert.Equal(8, flippedMap[1, 0]);
+        Assert.Equal(9, flippedMap[2, 0]);
+        Assert.Equal(4, flippedMap[0, 1]);
         Assert.Equal(5, flippedMap[1, 1]);
-        Assert.Equal(6, flippedMap[1, 2]);
-        Assert.Equal(1, flippedMap[2, 0]);
-        Assert.Equal(2, flippedMap[2, 1]);
+        Assert.Equal(6, flippedMap[2, 1]);
+        Assert.Equal(1, flippedMap[0, 2]);
+        Assert.Equal(2, flippedMap[1, 2]);
         Assert.Equal(3, flippedMap[2, 2]);
     }
 
@@ -323,8 +323,8 @@ public class MapTests
         Assert.Equal(2, transposedMap.Height);
 
         Assert.Equal(1, transposedMap[0, 0]);
-        Assert.Equal(3, transposedMap[0, 1]);
-        Assert.Equal(2, transposedMap[1, 0]);
+        Assert.Equal(3, transposedMap[1, 0]);
+        Assert.Equal(2, transposedMap[0, 1]);
         Assert.Equal(4, transposedMap[1, 1]);
     }
 
@@ -349,11 +349,11 @@ public class MapTests
         Assert.Equal(3, transposedMap.Width);
 
         Assert.Equal(1, transposedMap[0, 0]);
-        Assert.Equal(3, transposedMap[0, 1]);
-        Assert.Equal(5, transposedMap[0, 2]);
-        Assert.Equal(2, transposedMap[1, 0]);
+        Assert.Equal(3, transposedMap[1, 0]);
+        Assert.Equal(5, transposedMap[2, 0]);
+        Assert.Equal(2, transposedMap[0, 1]);
         Assert.Equal(4, transposedMap[1, 1]);
-        Assert.Equal(6, transposedMap[1, 2]);
+        Assert.Equal(6, transposedMap[2, 1]);
     }
 
     [Fact]
