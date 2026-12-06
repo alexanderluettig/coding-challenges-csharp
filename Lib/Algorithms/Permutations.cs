@@ -68,7 +68,7 @@ public static class Permutations
 
         return GetPermutations(list, length - 1)
             .SelectMany(t => list.Where(e => !t.Contains(e)),
-                (t1, t2) => t1.Concat(new T[] { t2 }));
+                (t1, t2) => t1.Concat([t2]));
     }
 
     static void Swap<T>(ref T a, ref T b)

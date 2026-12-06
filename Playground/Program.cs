@@ -1,6 +1,6 @@
-﻿string[] test = ["e", "r", "a", "d", "i", "o"];
+﻿string[] test = ["[9]", "[*9]", "[/2]", "[1->9]", "[oct]", "[bksp]"];
 
-var permutations = test.Select(x => x).GetPermutations(test.Length).ToList();
+var permutations = test.Select(x => x).GetPermutations(3).ToList();
 
 foreach (var permutation in permutations)
 {

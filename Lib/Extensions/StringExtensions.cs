@@ -20,4 +20,6 @@ public static class StringExtensions
 
         return differences;
     }
+
+    public static string TrimLastCharacters(this string str, int length) => string.IsNullOrEmpty(str) ? str : str.Remove(str.Length - length, length);
 }
